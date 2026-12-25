@@ -6,9 +6,9 @@
 | ID | Name | Role | Pattern | Branch | Delegation | Produces |
 |---|---|---|---|---|---|---|
 | `campaigns-discovery` | campaigns discovery | `intelligence` | — | `(unborn)` (16 dirty) | `hybrid` | `PostgreSQL localhost:55432 (data/postgres)`, `exports/*.csv, exports/*.md, exports/database-final.dump`, `data/raw/` |
-| `audiences` | audiences | `dataset` | — | `(unborn)` (17 dirty) | `hybrid` | `data/interim/*.parquet (naics_*, qcew, segment_metrics, tm_software, tm_matches, phrase_counts)`, `out/v3_ranking.csv, out/v3_audiences.csv, out/segments.csv, out/spain_overlay.csv, out/report_v3.md` |
+| `audiences` | audiences | `dataset` | — | `(unborn)` (19 dirty) | `hybrid` | `data/interim/*.parquet (naics_*, qcew, segment_metrics, tm_software, tm_matches, phrase_counts)`, `out/v3_ranking.csv, out/v3_audiences.csv, out/segments.csv, out/spain_overlay.csv, out/report_v3.md` |
 | `opendata` | opendata | `collector` | — | `(unborn)` (11 dirty) | `hybrid` | `uv run opendata sql (appstore_charts, reviews, openrouter, trustmrr, gtrends, ct new_domains)`, `data/catalog.json & OPENDATA_DATA_DIR parsed datasets`, `config.yaml` |
-| `ai-catalogs` | ai-catalogs | `catalog` | `coordinator@1.2.0` | `master` (5 dirty) | `coordinator` | `docs/PLAN.md, docs/reports/` |
+| `ai-catalogs` | ai-catalogs | `catalog` | `coordinator@1.2.0` | `master` (12 dirty) | `coordinator` | `docs/PLAN.md, docs/reports/` |
 | `vistomi` | vistomi | `product` | — | `main` | `hybrid` | `docs/product-spec.md, docs/market-europe.md, docs/competitors.md, docs/dashboard.md`, `design/, landing/` |
 
 ## Member details & dispatch commands
@@ -25,7 +25,7 @@ Affiliate & advertising intelligence (Meta Ad Library, Affplus, OpenAffiliate, B
 - **Direct worker (isolated branch):**
   `orca orchestration worker-start --worktree new-top-level --repo 'name:campaigns discovery' --agent pi --model openai-codex/gpt-6.2-sol --effort high --spec-file <abs-spec>`
 - **Member coordinator (large autonomous phase):**
-  `orca agent launch --agent claude --surface chat --model claude-opus-5-5 --effort high --worktree 'path:/home/user/orca/projects/campaigns discovery' --prompt "<goal + contract constraints>"`
+  `orca agent launch --agent claude --surface chat --model claude-opus-5-6 --effort high --worktree 'path:/home/user/orca/projects/campaigns discovery' --prompt "<goal + contract constraints>"`
 
 ### `audiences` — audiences
 Underserved paying-audience ranking (NAICS, QCEW, NTEE, IRS BMF, USPTO trademarks, OEWS) governed by hashed protocol.md.
@@ -38,7 +38,7 @@ Underserved paying-audience ranking (NAICS, QCEW, NTEE, IRS BMF, USPTO trademark
 - **Direct worker (isolated branch):**
   `orca orchestration worker-start --worktree new-top-level --repo name:audiences --agent pi --model openai-codex/gpt-6.2-sol --effort high --spec-file <abs-spec>`
 - **Member coordinator (large autonomous phase):**
-  `orca agent launch --agent claude --surface chat --model claude-opus-5-5 --effort high --worktree path:/home/user/orca/projects/audiences --prompt "<goal + contract constraints>"`
+  `orca agent launch --agent claude --surface chat --model claude-opus-5-6 --effort high --worktree path:/home/user/orca/projects/audiences --prompt "<goal + contract constraints>"`
 
 ### `opendata` — opendata
 Scheduled open-data niche collectors (OpenRouter rankings/models, EU App Store charts/reviews, TrustMRR, Google Trends RSS, CT logs) with DuckDB SQL views.
@@ -51,7 +51,7 @@ Scheduled open-data niche collectors (OpenRouter rankings/models, EU App Store c
 - **Direct worker (isolated branch):**
   `orca orchestration worker-start --worktree new-top-level --repo name:opendata --agent pi --model openai-codex/gpt-6.2-sol --effort high --spec-file <abs-spec>`
 - **Member coordinator (large autonomous phase):**
-  `orca agent launch --agent claude --surface chat --model claude-opus-5-5 --effort high --worktree path:/home/user/orca/projects/opendata --prompt "<goal + contract constraints>"`
+  `orca agent launch --agent claude --surface chat --model claude-opus-5-6 --effort high --worktree path:/home/user/orca/projects/opendata --prompt "<goal + contract constraints>"`
 
 ### `ai-catalogs` — ai-catalogs
 AI catalogs & directories analysis (uses coordinator@1.2.0 pattern).
@@ -64,7 +64,7 @@ AI catalogs & directories analysis (uses coordinator@1.2.0 pattern).
 - **Direct worker (isolated branch):**
   `orca orchestration worker-start --worktree new-top-level --repo name:ai-catalogs --agent pi --model openai-codex/gpt-6.2-sol --effort high --spec-file <abs-spec>`
 - **Member coordinator (large autonomous phase):**
-  `orca agent launch --agent claude --surface chat --model claude-opus-5-5 --effort high --worktree path:/home/user/orca/projects/ai-catalogs --prompt "<goal + contract constraints>"`
+  `orca agent launch --agent claude --surface chat --model claude-opus-5-6 --effort high --worktree path:/home/user/orca/projects/ai-catalogs --prompt "<goal + contract constraints>"`
 
 ### `vistomi` — vistomi
 AI visibility & recommendation analytics product for European businesses (ChatGPT/Gemini/Perplexity recommendations & sources).
@@ -78,4 +78,4 @@ AI visibility & recommendation analytics product for European businesses (ChatGP
 - **Direct worker (isolated branch):**
   `orca orchestration worker-start --worktree new-top-level --repo name:vistomi --agent pi --model openai-codex/gpt-6.2-sol --effort high --spec-file <abs-spec>`
 - **Member coordinator (large autonomous phase):**
-  `orca agent launch --agent claude --surface chat --model claude-opus-5-5 --effort high --worktree path:/home/user/orca/projects/vistomi --prompt "<goal + contract constraints>"`
+  `orca agent launch --agent claude --surface chat --model claude-opus-5-6 --effort high --worktree path:/home/user/orca/projects/vistomi --prompt "<goal + contract constraints>"`
